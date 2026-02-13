@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Rukayya ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:'Segoe UI',sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* ⭐ Stars Background */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url('https://i.imgur.com/9a8K7ZK.png');
+  animation:stars 60s linear infinite;
+  opacity:0.4;
+}
+@keyframes stars{
+  from{transform:translateY(0);}
+  to{transform:translateY(-2000px);}
+}
+
+.screen{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:rgba(0,0,0,0.75);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1s;
+}
+.screen.active{
+  opacity:1;
+  pointer-events:all;
+}
+
+h1{color:#ff4d6d;text-shadow:0 0 18px #ff4d6d;}
+p{max-width:90%; line-height:1.7;}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-weight:bold;
+  margin:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.08);}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+}
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-110vh);}
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_12b0c7443e.mp3">
+</audio>
+
+<!-- Password -->
+<div id="screen1" class="screen active">
+  <h2>Enter Our Special Date ❤️</h2>
+  <input type="password" id="pass">
+  <button onclick="checkPass()">Unlock My Heart</button>
+  <p id="error" style="color:#ff8080;"></p>
+</div>
+
+<!-- ❤️ SAY I LOVE YOU SCREEN -->
+<div id="screen2" class="screen">
+  <h2>Type: I Love You ❤️</h2>
+  <input type="text" id="loveInput">
+  <button onclick="unlockLove()">Open My Heart 🔐</button>
+  <p id="lockMsg"></p>
+</div>
+
+<!-- Confession -->
+<div id="confession" class="screen">
+  <h2>My Heart 💌</h2>
+  <p id="story"></p>
+  <button onclick="next()">Continue ❤️</button>
+</div>
+
+<!-- Proposal -->
+<div id="proposal" class="screen">
+  <h2>Rukayya… 💍</h2>
+  <p>
+    You are not just my love…<br>
+    You are my peace, my happiness, my everything.<br><br>
+    Every moment with you feels like a dream.<br>
+    And I want this dream forever.<br><br>
+    Will you be mine forever?
+  </p>
+  <h1>Will You Marry Me? 💖</h1>
+
+  <button onclick="yes()">YES ❤️</button>
+  <button id="noBtn" onmouseover="run()">NO 😝</button>
+</div>
+
+<!-- Final -->
+<div id="final" class="screen">
+  <h1>Forever Starts Today ❤️</h1>
+  <p>
+    I promise to love you more every day.<br>
+    I promise to stand beside you always.<br><br>
+    In every lifetime… I will choose you.<br>
+    I Love You Rukayya ❤️
+  </p>
+</div>
+
+<script>
+const correctPassword="03012024";
+
+/* Switch */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* Password */
+function checkPass(){
+  if(pass.value===correctPassword){
+    show("screen2"); // goes to I LOVE YOU screen
+  }else{
+    error.innerText="Wrong date 😅";
+  }
+}
+
+/* ❤️ LOVE LOCK */
+function unlockLove(){
+  let val=loveInput.value.toLowerCase().trim();
+  if(val==="i love you"){
+    document.getElementById("music").play();
+    show("confession");
+    typeStory();
+    floatingHearts();
+  }else{
+    lockMsg.innerText="Say it properly 😏❤️";
+  }
+}
+
+/* Typing story */
+function typeStory(){
+  let text="The day you came into my life, everything changed. Your smile became my happiness, your voice became my favorite sound, and your love became my strength. I didn’t just fall for you… I fell into a forever with you. ❤️";
+  let i=0;
+  let el=story;
+  function type(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(type,35);
+    }
+  }
+  type();
+}
+
+function next(){ show("proposal"); }
+function yes(){ show("final"); }
+
+/* NO button runs */
+function run(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+/* Floating hearts */
+function floatingHearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },400);
+}
+</script>
+
+</body>
+</html>
